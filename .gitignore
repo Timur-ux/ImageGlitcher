@@ -1,3 +1,5 @@
+tags
+.cache/
 # ---> C++
 # Prerequisites
 *.d
@@ -32,3 +34,5 @@
 *.out
 *.app
 
+build/
+compile_commands.json
