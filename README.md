@@ -30,5 +30,5 @@ Following packages required by OpenCV but have no versions in Conan Center. Plea
 
 	It can be done by this command
 ```
-
+grep "Note" ./README.md -A 25 | head -n 25| grep "-" | cut -c 3- | xargs -I R sudo apt install R -y
 ```
