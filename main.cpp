@@ -35,14 +35,12 @@ namespace util {
 
 		cv::Rect roi(dx, 0, img.cols-dx, img.rows);
 		cv::Mat roiImg = img(roi);
-		cv::MatSize msize = img.size;
 		cv::Mat result = cv::Mat::zeros(img.size(), img.type());
 
-		for(int i = 0; i < roi.height; ++i) {
-			for(int j = 0; j < roi.width; ++j) {
+		for(int i = 0; i < roi.height; ++i) 
+			for(int j = 0; j < roi.width; ++j) 
 				at(result, i, j) = at(img, i + roi.y, j + roi.x);
-			}
-		}
+
 		return result;
 	}
 } // namespace util
@@ -68,17 +66,23 @@ void glitch(cv::Mat & img, size_t dx = 5) {
 
 int main(int argc, char * argw[]) {
 	if(argc < 2) {
+		std::cout << "Usage: " << argw[0] << "<input file> <out file(optional)>"<< '\n';
 		return 0;
 	}
+	std::string output = "./out.png";
 	std::string filepath = argw[1];
+	if(argc > 2) 
+		output = argw[2];
+		
+	
 	cv::Mat img = cv::imread(filepath);
 	cv::imshow("Image", img);
 	cv::waitKey(0);
 	glitch(img);
 	cv::imshow("Glitched", img);
 	cv::waitKey(0);
+	cv::imwrite(output, img);
 	cv::destroyAllWindows();
-
 
 	return 0;
 }
